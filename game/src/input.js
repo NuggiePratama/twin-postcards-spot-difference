@@ -114,7 +114,8 @@ export function bindInput(canvas, game, clock) {
       r.y = Math.max(8, r.y - step); r.keyboard = true;
     } else if (key === "ArrowDown" || key === "s" || key === "S") {
       r.y = Math.min(PANEL_H - 8, r.y + step); r.keyboard = true;
-    } else if (key === "Enter" || key === " ") {
+    } else if ((key === "Enter" || key === " ") && !event.repeat) {
+      // one mark per deliberate press: a held key must not spend penalties
       r.keyboard = true;
       markAt(game, r.x, r.y, now);
     }

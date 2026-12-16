@@ -24,6 +24,12 @@ function fitCanvas() {
 window.addEventListener("resize", fitCanvas);
 fitCanvas();
 
+// A hunt should never drain while the tab is hidden: pause on the way out
+// and let the player resume deliberately with P when they return.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && game.screen === "playing" && !staged) game.paused = true;
+});
+
 let last = clock();
 function frame() {
   const now = clock();
